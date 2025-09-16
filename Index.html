@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Web Emulator</title>
+<style>
+  body {
+    background: #111;
+    color: #eee;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 { font-size: 2rem; margin-bottom: 10px; }
+  #emulator { width: 800px; height: 600px; margin: 20px auto; border: 2px solid #444; background: black; }
+  select, button { padding: 8px; margin: 5px; font-size: 1rem; }
+</style>
+</head>
+<body>
+<h1>🎮 Web Emulator</h1>
+<p>Select a game to play:</p>
+
+<select id="gameSelector">
+  <option value="nes">NES Test ROM</option>
+  <option value="gb">Game Boy Test ROM</option>
+  <option value="atari">Atari 2600 Test ROM</option>
+</select>
+<button onclick="loadGame()">Load Game</button>
+
+<div id="emulator"></div>
+
+<!-- EmulatorJS Library -->
+<script src="https://cdn.jsdelivr.net/gh/EmulatorJS/EmulatorJS/emulator.js"></script>
+
+<script>
+const gameUrls = {
+  nes: "https://raw.githubusercontent.com/christopherpow/nes-test-roms/master/nes_test_rom.nes",
+  gb: "https://raw.githubusercontent.com/retrio/gb-test-roms/master/gb_test_rom.gb",
+  atari: "https://raw.githubusercontent.com/DirtyHairy/vcs-test-roms/master/atari_test_rom.bin"
+};
+
+const gameCores = {
+  nes: "nes",
+  gb: "gba",
+  atari: "2600"
+};
+
+function loadGame() {
+  const selectedGame = document.getElementById("gameSelector").value;
+  const gameUrl = gameUrls[selectedGame];
+  const core = gameCores[selectedGame];
+
+  if (gameUrl && core) {
+    EJS_player = "#emulator";
+    EJS_gameUrl = gameUrl;
+    EJS_core = core;
+    EJS_start();
+  } else {
+    alert("Selected game is not available.");
+  }
+}
+</script>
+</body>
+</html>
